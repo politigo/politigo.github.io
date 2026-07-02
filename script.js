@@ -49,7 +49,7 @@ const displayLangButtons = (language) => {
   }
 };
 
-const haveAnIdea = (language) => {
+function haveAnIdea(language) {
   let mail;
   switch (language) {
     case "EN":
@@ -65,8 +65,8 @@ const haveAnIdea = (language) => {
       mail = "mailto:info@politigo.ch?subject=My%20idea%20for%20PolitiGo";
   }
   window.location.href = mail;
-};
-const signUpBetaTester = (language) => {
+}
+function signUpBetaTester(language) {
   let mail;
   switch (language) {
     case "EN":
@@ -86,9 +86,9 @@ const signUpBetaTester = (language) => {
         "mailto:info@politigo.ch?subject=Sign%20me%20up%20as%20a%20beta-tester!&body=Hi!%0D%0AI%20would%20like%20to%20join%20your%20list%20of%20beta-testers.%0D%0AThanks!%0D%0ABest%20regards,%20";
   }
   window.location.href = mail;
-};
+}
 
-const changeLanguage = (language) => {
+function changeLanguage(language) {
   displayLangButtons(language);
 
   slogan.textContent = texts[language].slogan;
@@ -97,7 +97,7 @@ const changeLanguage = (language) => {
   ideaCTA.value = language;
   testerCTA.textContent = texts[language].CTA2;
   testerCTA.value = language;
-};
+}
 
 document.addEventListener(
   "DOMContentLoaded",
