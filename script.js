@@ -64,7 +64,7 @@ const haveAnIdea = (language) => {
     default:
       mail = "mailto:info@politigo.ch?subject=My%20idea%20for%20PolitiGo";
   }
-  window.open(mail);
+  window.location.href = mail;
 };
 const signUpBetaTester = (language) => {
   let mail;
@@ -85,7 +85,7 @@ const signUpBetaTester = (language) => {
       mail =
         "mailto:info@politigo.ch?subject=Sign%20me%20up%20as%20a%20beta-tester!&body=Hi!%0D%0AI%20would%20like%20to%20join%20your%20list%20of%20beta-testers.%0D%0AThanks!%0D%0ABest%20regards,%20";
   }
-  window.open(mail);
+  window.location.href = mail;
 };
 
 const changeLanguage = (language) => {
