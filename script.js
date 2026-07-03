@@ -91,12 +91,29 @@ function signUpBetaTester(language) {
 function changeLanguage(language) {
   displayLangButtons(language);
 
+  localStorage.setItem("language", language);
+  document.documentElement.lang = language.toLowerCase();
   slogan.textContent = texts[language].slogan;
   introduction.textContent = texts[language].text;
   ideaCTA.textContent = texts[language].CTA1;
   ideaCTA.value = language;
   testerCTA.textContent = texts[language].CTA2;
   testerCTA.value = language;
+}
+
+function detectBrowserLanguage() {
+  const saved = localStorage.getItem("language");
+  if (texts[saved]) {
+    return saved;
+  }
+  const preferred = navigator.languages || [navigator.language];
+  for (const locale of preferred) {
+    const code = locale.slice(0, 2).toUpperCase();
+    if (texts[code]) {
+      return code;
+    }
+  }
+  return "EN";
 }
 
 document.addEventListener(
@@ -106,6 +123,8 @@ document.addEventListener(
     introduction = document.getElementById("introduction");
     ideaCTA = document.getElementById("CTA-idea");
     testerCTA = document.getElementById("CTA-tester");
+
+    changeLanguage(detectBrowserLanguage());
   },
   false
 );
